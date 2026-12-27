@@ -1,29 +1,156 @@
-# Java
-*.class
-*.jar
-target/
-*.war
+# =============================================================================
+# HealthTrack — Hospital Management System
+# Comprehensive .gitignore for public GitHub upload
+#
+# Covers: Java / Spring Boot (Maven), React / Node (Vite), environment &
+# secrets, IDE / OS files, testing & temp artifacts, caches.
+#
+# KEPT TRACKED (not ignored): Java sources, React/TS sources, pom.xml,
+# package.json / package-lock.json, README.md, PROJECT_DOCUMENTATION.md,
+# PRD.md, DB migration scripts (backend/src/main/resources/db/migration/*.sql),
+# application.yml base config, test source, public assets, .env.example,
+# GitHub Actions workflows, shared VS Code config.
+# =============================================================================
 
-# IDE
-.vscode/
+# ---------------------------------------------------------------------------
+# Java / Spring Boot (Maven build)
+# ---------------------------------------------------------------------------
+# Compiled class files
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Maven build output
+target/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.properties
+
+# ---------------------------------------------------------------------------
+# React / Node / Vite frontend
+# ---------------------------------------------------------------------------
+# Dependency directory
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+.vite/
+
+# Vite cache
+.vitepress/cache/
+
+# npm / yarn / pnpm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Environment files & secrets (never commit real credentials)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Application config — keep base application.yml/application.properties tracked,
+# ignore profile-specific / local overrides that may hold credentials
+**/application-*.yml
+**/application-*.properties
+**/application-local.yml
+**/application-development.yml
+**/application-production.yml
+!**/application.yml
+!**/application.properties
+
+# Database credentials, API keys, tokens, private certs / keys
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.jks
+*.keystore
+*.truststore
+credentials.json
+service-account*.json
+*.enc
+*.gpg
+
+# ---------------------------------------------------------------------------
+# IDE & editor config (personal workspace ignored; shared config preserved)
+# ---------------------------------------------------------------------------
 .idea/
 *.iws
 *.iml
 *.ipr
+*.sublime-project
+*.sublime-workspace
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Editors & OS
 *.swp
 *.swo
-
-# OS
+*~
 .DS_Store
 Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
 
-# Logs
+# ---------------------------------------------------------------------------
+# Testing, coverage & temp artifacts
+# ---------------------------------------------------------------------------
+coverage/
+coverage-final.json
+lcov.info
+.lcov/
+*.lcovreport
+
+test-output/
+test-reports/
+
+# Surefire / failsafe reports
+**/target/surefire-reports/
+**/target/failsafe-reports/
+
+# Local build / temp files
+*.tmp
+*.temp
+*.bak
+*.orig
 *.log
+logs/
+*.log*
 
-# Compiled
-out/
-bin/
+# ---------------------------------------------------------------------------
+# Caches
+# ---------------------------------------------------------------------------
+.cache/
+.npm/
+.eslintcache
+.stylelintcache
+.turbo/
 
-# Dependencies
-lib/
+# ---------------------------------------------------------------------------
+# Misc binaries
+# ---------------------------------------------------------------------------
+*.zip
+*.tar.gz
+*.msi
+*.exe
 
+# End of .gitignore
